@@ -41,9 +41,7 @@ FarmTrack is a web-based farm management system with AI integration designed to 
 ## Contributors 
  
 - Dennis Mwamu 
-- Michael Kanyotu 
-- Valeska Kirima 
-- John Ndiritu 
+
  
 ## License 
  
