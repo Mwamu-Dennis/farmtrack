@@ -1,0 +1,29 @@
+# FarmTrack .gitignore 
+ 
+# Configuration files with sensitive data 
+config/config.php 
+config/ai_config.php 
+ 
+# Uploaded files 
+assets/uploads/ 
+ 
+# Logs 
+logs/ 
+*.log 
+ 
+# IDE files 
+.vscode/ 
+.idea/ 
+*.sublime-* 
+ 
+# OS files 
+.DS_Store 
+Thumbs.db 
+ 
+# Backup files 
+*.bak 
+*.backup 
+ 
+# Temp files 
+tmp/ 
+temp/ 

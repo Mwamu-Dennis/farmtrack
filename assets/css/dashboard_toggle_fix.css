@@ -1,0 +1,85 @@
+/* Fallback sidebar toggle styles + layout overrides
+   Purpose: prevent sidebar content overlapping and keep dashboard content aligned under the fixed navbar.
+*/
+
+/* Off-canvas toggle (kept from existing) */
+.dashboard-sidebar{
+  transition: transform 0.25s ease, left 0.25s ease;
+}
+
+/* If existing CSS already positions it off-canvas, this will still work when class is added */
+.dashboard-sidebar:not(.sidebar-open){
+  transform: translateX(-100%);
+}
+
+.dashboard-sidebar.sidebar-open{
+  transform: translateX(0);
+}
+
+/* Layout overrides (safe even if dashboard.css exists) */
+:root{
+  --dashboard-navbar-height: 80px;
+  --dashboard-sidebar-width: 260px;
+}
+
+/* The dashboard wrapper is created in dashboard/index.php (dashboard pages) */
+.dashboard-wrapper{
+  display: flex;
+  width: 100%;
+  min-height: calc(100vh - var(--dashboard-navbar-height));
+}
+
+/* Sidebar: fixed so it doesn't push content down / overlap */
+.dashboard-sidebar{
+  position: fixed;
+  top: var(--dashboard-navbar-height);
+  left: 0;
+  height: calc(100vh - var(--dashboard-navbar-height));
+  width: var(--dashboard-sidebar-width);
+  z-index: 1100;
+  overflow-y: auto;
+}
+
+/* Main content: start AFTER navbar + AFTER sidebar width */
+.dashboard-main{
+  flex: 1;
+  margin-left: var(--dashboard-sidebar-width);
+  padding-top: 20px; /* internal spacing under fixed navbar */
+  min-height: calc(100vh - var(--dashboard-navbar-height));
+}
+
+/* Extra safety: charts/cards/etc should not overlap */
+.dashboard-content{
+  padding: 0 20px 40px;
+  width: 100%;
+}
+
+/* When sidebar is NOT open (off-canvas), allow main to take full width */
+body:not(.sidebar-is-open) .dashboard-sidebar{
+  transform: translateX(-100%);
+}
+
+body:not(.sidebar-is-open) .dashboard-main{
+  margin-left: 0;
+}
+
+/* When sidebar is open (class added by dashboard_toggle_fix.js) */
+body.sidebar-is-open .dashboard-sidebar{
+  transform: translateX(0);
+}
+
+body.sidebar-is-open .dashboard-main{
+  margin-left: var(--dashboard-sidebar-width);
+}
+
+/* Responsive: on small screens, default to closed sidebar */
+@media (max-width: 768px){
+  :root{
+    --dashboard-sidebar-width: 240px;
+  }
+
+  .dashboard-main{
+    margin-left: 0;
+  }
+}
+
